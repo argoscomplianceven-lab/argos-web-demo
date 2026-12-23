@@ -1,0 +1,33 @@
+body{overflow-wrap:break-word}
+main :where(p,li){text-wrap:pretty}
+main :where(h1,h2,h3,h4){text-wrap:balance}
+main .wrap>*{min-width:0}
+main .intro h1{max-width:100%}
+main .intro p{max-width:70ch}
+main .intro:has(+.reading) .wrap{max-width:810px}
+main .intro:has(+.lead9) .wrap,main .lead9,main .intro:has(+.method9) .wrap,main .report{max-width:920px}
+main .reading:not(.report)>h3{margin-top:32px}
+main .reading:not(.report)>:is(h2,h3)+p{margin-top:12px}
+main :is(.reading,.library,.walk,.method9) .buttons{flex-wrap:wrap;align-items:center}
+main .reading .buttons{margin-top:28px}
+main .reading .buttons .btn{white-space:normal}
+main .intro:has(+.about12) .wrap,main .about12{max-width:1060px}
+main .intro:has(+.about12) h1{max-width:27ch}
+.about12{padding-block:clamp(40px,5vw,74px)}
+.about12 article{display:grid;grid-template-columns: .92fr 1.18fr;gap:6%;padding:30px 0;border-bottom:1px solid #d5dfe4;align-items:baseline}
+.about12 article:first-child{padding-top:0}
+.about12 article h2{font-size:clamp(22px,2vw,29px);line-height:1.28;letter-spacing:-.03em}
+.about12 article p{margin:0}
+.about12 .next12{display:flex;align-items:center;gap:24px;flex-wrap:wrap;padding:28px 0}
+.about12 .privacy12{background:#f1f6f8;padding:clamp(18px,3vw,36px);border-radius:12px}
+.privacy12 h2{font-size:clamp(22px,2vw,30px)}
+.privacy12 .buttons{display:flex;gap:20px;flex-wrap:wrap;margin:12px 0 0}
+main .report .sheet dl.ficha6 dd{text-align:left}
+main .filters>label{min-width:0}
+main .contact .message{overflow-wrap:anywhere}
+main .walkSteps button{min-width:0}
+body>footer .base{flex-wrap:wrap;gap:14px}
+body>footer .base>a{min-height:44px;display:inline-flex;align-items:center}
+@media(min-width:850px){.about12 article p,.intro p,.reading>p,.walkInfo>p,.method9 li>p,.signal7>p,.library>p{hyphens:auto;text-align:justify;text-align-last:left}}
+@media(max-width:760px){.about12 article{grid-template-columns:1fr;gap:10px;padding-block:24px}.about12 .next12{gap:12px}.privacy12 .buttons{gap:10px}.contact select{width:100%;min-width:0}.wrap .btn{white-space:normal}.wrap .buttons{flex-wrap:wrap}}
+@media(max-width:420px){.top .btn{padding-inline:10px;font-size:12px}.top .logo img{width:88px}.top{gap:6px}.top .btn .i{display:none}.walkSteps button{font-size:11px}}

@@ -1,0 +1,31 @@
+body :is(.tag,h1,h2,h3,h4)::before{display:none!important;content:none!important}
+.review6{max-width:840px;padding-block:50px 92px}
+.review6 h1{font-size:clamp(32px,4vw,48px)}
+.review6 h2{font-size:clamp(23px,3vw,31px);margin:34px 0 15px}
+.review6 fieldset{min-width:0;padding:0 0 24px;margin:24px 0;border:0;border-bottom:1px solid var(--rule)}
+.review6 legend{font-weight:600;line-height:1.5;color:var(--navy);padding:0;margin-bottom:14px}
+.review6 fieldset div{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.review6 label{display:flex;align-items:center;gap:10px;padding:13px;border:1px solid #bfced8;border-radius:8px;font-size:14px;cursor:pointer;line-height:1.4}
+.review6 input{accent-color:#123650;flex:none;width:17px;height:17px;margin:0}
+.review6 label:has(:checked){background:#e8f4f2;border-color:#217468;color:#123650}
+.reviewFoot,.scoreBox{display:flex;align-items:center;gap:25px;justify-content:space-between;background:#f0f5f7;padding:24px;border-radius:12px}
+.reviewFoot{position:sticky;bottom:8px;border:1px solid #c6d7de;box-shadow:0 6px 20px #12365012}
+.reviewFoot>div{flex:1;font-size:14px}
+.reviewFoot progress{display:block;width:100%;height:9px;accent-color:#137459}
+.review6 fieldset{scroll-margin-bottom:165px}
+.scoreBox{margin-top:24px;justify-content:start}
+.circle6{width:178px;aspect-ratio:1;flex:none;background:radial-gradient(closest-side,#fff 82%,transparent 83%),conic-gradient(var(--shade) var(--arc),#d7e1e6 0);border-radius:50%;display:grid;align-content:center;text-align:center}
+.circle6 strong{font-size:23px;color:var(--shade)}
+.scoreBox h2,.demo6 h2{margin:0}
+.demo6{padding:26px;background:#eff5f8;margin-top:28px;border-radius:10px}
+.review6 li{margin-block:10px}
+.review6 summary{cursor:pointer;color:var(--navy)}
+.review6 .buttons{margin-top:25px;flex-wrap:wrap}
+.report .sheet dl.ficha6{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.report .sheet dl.ficha6 div{display:block;padding:10px 0;border-top:1px solid var(--rule)}
+.ficha6 dd{margin:3px 0;color:var(--navy);font-weight:600}
+.walkPanel .walkNav[hidden]{display:none!important}
+@media(max-width:650px){.review6 fieldset div,.report .sheet dl.ficha6{grid-template-columns:1fr}.reviewFoot,.scoreBox{flex-direction:column;gap:10px;padding:14px}.reviewFoot>*{width:100%}.scoreBox{text-align:center}.review6 label{min-height:46px}.review6{padding-top:28px}}
+@media print{.reviewFoot,.demo6,.review6 .buttons{display:none}.circle6{print-color-adjust:exact}}
+
+.compare6{margin-top:16px;background:#f0f6f7;padding:15px;border-radius:8px}.compare6 summary{cursor:pointer;color:#123650;font-weight:600}.compare6 p{font-size:14px;margin:6px 0}.compare6 b{color:#126648}
