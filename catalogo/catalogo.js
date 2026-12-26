@@ -16,7 +16,7 @@ function openCard(i){
  nav.firstChild.click();dialog.showModal();
 }
 
-const slugs=["conozca-argos", "debida-diligencia", "fuentes", "metodologia", "alertas", "informe"];
+const slugs=[1,2,3,4,5,6];
 const active=Number(document.body.dataset.card);
 if(active>=0)openCard(active);
 document.querySelector('dialog').addEventListener('close',()=>{
