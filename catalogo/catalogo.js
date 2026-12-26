@@ -1,24 +1,80 @@
-
-const cards=[["Conozca Argos","De la consulta<br>al informe","¿Cómo se documenta una decisión?","Siga la revisión de un proveedor, desde la identificación de la empresa hasta el informe que conserva su equipo.","Identificar al proveedor|Consultar las fuentes|Evaluar y documentar","La empresa figura en el contrato con su razón social, el equipo toma ese dato como punto de partida.|El equipo revisa las menciones encontradas y contrasta los identificadores disponibles.|Con la matriz de su organización, el equipo evalúa el riesgo y guarda el informe en el expediente."],["Debida diligencia","¿A quién está<br>contratando?","Personas y empresas","Consulte a la empresa y a las personas vinculadas que identifique en sus documentos.","Empresa|Representante|Accionista","Use la razón social del proveedor para iniciar la consulta.|Contraste el nombre y el documento de quien firma el contrato con los datos de la consulta.|Consulte por separado al accionista identificado en los documentos societarios."],["Fuentes de consulta","¿Dónde aparece<br>su proveedor?","Fuentes de consulta","Revise cada mención en su contexto antes de incorporarla a la evaluación.","Sanciones|Gacetas|Noticias|TSJ","Compare los identificadores publicados con los del expediente.|Revise el cargo y la fecha de una designación publicada en Gaceta Oficial.|Contraste la fecha de la noticia, la fuente y el papel que se atribuye a la empresa.|Lea en qué calidad intervino la empresa y qué decidió el tribunal."],["Su metodología en Argos","Su matriz<br>en Argos","Su metodología en Argos","Le acompañamos a adaptar su matriz a la plataforma según las características de su organización y las exigencias de su sector.","Metodología|Criterios|Evaluación","Partimos de la matriz que utiliza su equipo y de las guías aplicables a su sector.|Revisamos con usted qué factores corresponden al tipo de proveedor que evalúa.|Su equipo aplica los criterios acordados para determinar el nivel de riesgo del proveedor."],["Señales de alerta","¿Qué merece<br>otra revisión?","Señales de alerta","Una mención en prensa puede requerir una revisión más amplia. Explore qué conviene comprobar.","Mención|Contraste|Decisión","Una noticia menciona a una empresa con un nombre similar al del proveedor.|Compare la razón social, la localidad y otros datos disponibles antes de atribuirle la noticia.|Si los datos son insuficientes, documente la duda y solicite información adicional."],["Informe de evaluación","El respaldo de<br>su decisión","Informe de evaluación","Conserve en el expediente las fuentes revisadas, los hallazgos y el nivel de riesgo obtenido con su matriz.","Sujeto|Hallazgos|Nivel de riesgo","El informe identifica a la persona o empresa consultada.|Su equipo puede revisar qué fuentes sustentan los hallazgos de la consulta.|En este ejemplo ficticio la matriz del emisor indica riesgo moderado, la decisión corresponde a su organización."]];
-function openCard(i){
- const dialog=document.querySelector('dialog'),card=cards[i],nav=dialog.querySelector('nav');
- dialog.querySelector('h2').textContent=card[2];
- dialog.querySelector('p').textContent=card[3];
- nav.replaceChildren();
- card[4].split('|').forEach((name,j)=>{
- const button=document.createElement('button');
- button.textContent=name;
- button.onclick=()=>{for(const option of nav.children)option.setAttribute('aria-pressed',option===button);document.querySelector('#detail').textContent=card[5].split('|')[j]};
- nav.append(button);
- });
- document.querySelector('#demo').href='https://wa.me/584241250468?text='+encodeURIComponent('Hola, quisiera una demostración de Argos sobre «'+card[0]+'».');
- document.querySelector('#link').href=slugs[i]+'.html';
- nav.firstChild.click();dialog.showModal();
+const cases = {
+  clientes: {
+    title: 'Un cliente solicita abrir una cuenta',
+    story: 'Una empresa quiere abrir una cuenta y su representante entrega los documentos. ¿Cómo comprueba su equipo quién firma y si una noticia corresponde a esa empresa?',
+    subject: 'La empresa que solicita la apertura',
+    identity: 'Compare el nombre y el RIF de la empresa con los documentos de apertura.',
+    relation: 'Identifique a quien firma, revise sus facultades y distinga a los accionistas que figuran en los documentos.',
+    source: 'Una noticia menciona una empresa de nombre parecido, pero dedicada a otra actividad.',
+    contrast: 'Compare el RIF, la actividad y la ubicación con los datos de la empresa solicitante.',
+    factors: 'Actividad declarada, ubicación y canal de vinculación del cliente.',
+    decision: 'Antes de abrir la cuenta, deje constancia de lo que verificó y de los datos que faltan.',
+    reason: 'La empresa declaró una actividad distinta de la que figura en uno de los documentos aportados.'
+  },
+  empleados: {
+    title: 'Un empleado asume nuevas responsabilidades',
+    story: 'Un empleado pasará a autorizar pagos. Su nombre aparece en una publicación oficial. ¿Qué necesita confirmar antes de actualizar el expediente?',
+    subject: 'La persona que asumirá la autorización de pagos',
+    identity: 'Contraste el nombre completo y el documento de identidad con el expediente laboral.',
+    relation: 'Compruebe la fecha del cambio, las facultades del cargo y el alcance de la autorización.',
+    source: 'Una gaceta recoge un nombramiento a nombre de una persona que comparte los dos apellidos del empleado.',
+    contrast: 'Revise los identificadores disponibles y las fechas del nombramiento antes de asociarlo al empleado.',
+    factors: 'Responsabilidades del cargo, acceso a fondos y facultades para autorizar pagos.',
+    decision: 'Documente la revisión y remita las dudas al responsable del cambio de funciones.',
+    reason: 'La nueva función incluye autorización de pagos y aún falta confirmar el alcance de esa facultad.'
+  },
+  proveedores: {
+    title: 'Un proveedor cambia la cuenta de cobro',
+    story: 'El proveedor pide pagar la próxima factura a otra empresa. ¿Cómo identifica al destinatario y comprueba que el cambio está autorizado?',
+    subject: 'El proveedor contratado y la empresa que recibirá el pago',
+    identity: 'Identifique por separado al proveedor y al titular de la nueva cuenta.',
+    relation: 'Solicite respaldo de la relación entre ambas empresas y confirme la instrucción por un canal conocido.',
+    source: 'Una noticia menciona una empresa cuyo nombre coincide parcialmente con el de la receptora del pago.',
+    contrast: 'Compare los identificadores de la empresa mencionada con los de la titular de la cuenta.',
+    factors: 'Servicio contratado, ubicación del receptor y participación de terceros en el pago.',
+    decision: 'Documente el cambio solicitado y lo que sigue pendiente antes de decidir sobre el pago.',
+    reason: 'Se solicitó pagar a un tercero y queda pendiente acreditar su relación con el proveedor.'
+  }
+};
+const dialog = document.querySelector('dialog');
+const params = new URLSearchParams(location.search);
+let role = Object.hasOwn(cases,params.get('caso')) ? params.get('caso') : 'clientes';
+let current = Number(document.body.dataset.card);
+function choose(value){
+  role=value;
+  document.querySelectorAll('[data-role]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.role===role)));
+  document.querySelector('#story').textContent=cases[role].story;
+  document.querySelector('#case').textContent=cases[role].title;
+  if(dialog.open)openCard(current);
 }
-
-const slugs=[1,2,3,4,5,6];
-const active=Number(document.body.dataset.card);
-if(active>=0)openCard(active);
-document.querySelector('dialog').addEventListener('close',()=>{
- if(active>=0)history.replaceState(null,'','./');
-});
+function openCard(i){
+  current=i;
+  const c=cases[role];
+  const cards=[
+    ['De la consulta al informe',c.story,{'Identificar':c.identity,'Contrastar':c.contrast,'Documentar':c.decision}],
+    ['¿A quién va a consultar?',c.subject,{'Identidad':c.identity,'Vínculo y facultades':c.relation,'Expediente':c.decision}],
+    ['¿Qué dicen las fuentes?',c.source,{'Sanciones':'Compare los identificadores de la lista con los del expediente. Un nombre similar requiere revisión.','Gacetas':'Revise el cargo, el organismo y la fecha que constan en la publicación.','Prensa':c.contrast,'TSJ':'Compruebe en qué condición intervino la persona y qué decidió el tribunal.'}],
+    ['Su metodología en Argos','La revisión parte de la matriz que utiliza su organización.',{'Matriz actual':'Revise qué criterios utiliza hoy su equipo para evaluar a sus '+role+'.','Factores del caso':c.factors,'Aplicación':'Identifique con su equipo qué datos respaldan cada criterio y cuáles necesitan actualización.'}],
+    ['¿La coincidencia corresponde a la misma persona?',c.source,{'Contraste':c.contrast,'Si faltan datos':'Registre la duda y solicite la información necesaria antes de atribuir la mención.','Decisión':c.decision}],
+    ['Informe de evaluación','Ejemplo ficticio de una evaluación de '+role+'.',{'Sujeto':c.subject,'Resultado':'Moderado en la escala ilustrativa bajo, moderado y alto. '+c.reason,'Cobertura':'El informe identifica las fuentes revisadas, la fecha y los datos que no pudieron contrastarse.','Decisión':c.decision}]
+  ];
+  const [title,summary,items]=cards[i];
+  dialog.querySelector('h2').textContent=title;
+  dialog.querySelector('p').textContent=summary;
+  const nav=dialog.querySelector('nav');
+  nav.replaceChildren();
+  for(const [name,text] of Object.entries(items)){
+    const b=document.createElement('button');
+    b.textContent=name;
+    b.onclick=()=>{for(const el of nav.children) el.setAttribute('aria-pressed',String(b===el));document.querySelector('#detail').textContent=text};
+    nav.append(b);
+  }
+  nav.firstChild.click();
+  document.querySelector('#demo').href='https://wa.me/584241250468?text='+encodeURIComponent('Hola, quisiera una demostración de Argos para la revisión de '+role+'. Me interesa el caso «'+c.title+'».');
+  document.querySelector('#link').href=(i+1)+'.html?caso='+role;
+  if(!dialog.open)dialog.showModal();
+}
+document.querySelectorAll('[data-role]').forEach(b=>b.onclick=()=>choose(b.dataset.role));
+dialog.addEventListener('close',()=>history.replaceState(null,'','./?caso='+role));
+choose(role);
+if(current>=0)openCard(current);

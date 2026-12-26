@@ -18,3 +18,11 @@ dialog h2{clear:both;line-height:1.25;margin:0 0 12px}
 section img{aspect-ratio:1}section button{overflow:hidden}
 section button:hover{transform:none}
 @media(max-width:600px){main{padding:14px}dialog{padding:18px}section{gap:16px}dialog nav button{flex:auto}dialog a{display:block;text-align:center}}
+
+.roles{display:flex;gap:6px;flex-wrap:wrap;clear:both;margin:18px 0}
+.roles button{padding:10px 14px;min-height:44px;border:1px solid #abc0cd;border-radius:28px;font:inherit;font-size:14px}
+.roles button[aria-pressed=true]{background:#123650;color:white}
+dialog .roles{padding-top:8px;margin:0 0 14px}
+dialog .roles button{padding:7px;font-size:13px;margin:0}
+.back,#link{background:transparent;color:#123650;text-decoration:underline;padding-left:0}
+@media(max-width:440px){.roles{gap:4px}.roles button{padding:8px;font-size:13px}}
