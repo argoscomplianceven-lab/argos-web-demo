@@ -1,0 +1,20 @@
+@font-face{font-family:Poppins;font-display:swap;font-weight:400;src:url('../assets/fonts/poppins-latin-400-normal.woff2')}
+@font-face{font-family:Poppins;font-display:swap;font-weight:500;src:url('../assets/fonts/poppins-latin-500-normal.woff2')}
+@font-face{font-family:Poppins;font-display:swap;font-weight:600;src:url('../assets/fonts/poppins-latin-600-normal.woff2')}
+
+*{box-sizing:border-box}body{background:#f1f4f6;color:#123650;font-family:Poppins,Segoe UI,sans-serif;margin:0}
+main{max-width:930px;margin:auto;padding:24px}main img{width:100%;display:block;border-radius:16px}section{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,245px),1fr));gap:20px}
+button{font:inherit;cursor:pointer;border:0;color:inherit;background:white;padding:0;border-radius:16px;transition:.2s}section button:hover{transform:translateY(-5px);box-shadow:0 14px 35px #12365028}
+dialog{border:none;border-radius:22px;color:#123650;width:min(600px,94vw);padding:28px}dialog::backdrop{background:#051e35bb}dialog button, a{padding:9px 13px;background:#edf3f6;font-size:14px;margin:3px;display:inline-block;text-decoration:none;color:inherit;border-radius:12px}button[aria-pressed=true],a{background:#123650;color:white}p{line-height:1.65;max-width:710px}#detail{min-height:105px;border-left:3px solid #b8892b;padding:10px 16px}
+
+h1{font-size:clamp(1.55rem,4vw,2.2rem);line-height:1.2}
+dialog::backdrop{background:#071f35c9}
+dialog{max-height:91dvh;overflow:auto}
+dialog a{margin:4px 0}dialog nav{display:flex;flex-wrap:wrap}
+dialog button,a{min-height:44px;font:inherit;font-size:14px}
+dialog h2{clear:both;line-height:1.25;margin:0 0 12px}
+#detail{min-height:0;background:#f5f8fa}
+:focus-visible{outline:3px solid #b8892b;outline-offset:3px}
+section img{aspect-ratio:1}section button{overflow:hidden}
+section button:hover{transform:none}
+@media(max-width:600px){main{padding:14px}dialog{padding:18px}section{gap:16px}dialog nav button{flex:auto}dialog a{display:block;text-align:center}}
