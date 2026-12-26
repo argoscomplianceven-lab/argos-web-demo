@@ -1,0 +1,389 @@
+<!doctype html>
+<html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Argos Compliance | Diagnóstico por sector</title>
+<style>@font-face{font-family:Poppins;font-weight:400;font-display:swap;src:url('../assets/fonts/poppins-latin-400-normal.woff2') format('woff2')}
+@font-face{font-family:Poppins;font-weight:500;font-display:swap;src:url('../assets/fonts/poppins-latin-500-normal.woff2') format('woff2')}
+@font-face{font-family:Poppins;font-weight:600;font-display:swap;src:url('../assets/fonts/poppins-latin-600-normal.woff2') format('woff2')} *{box-sizing:border-box}</style>
+<style>
+body{background:#f0f4f7;color:#123650;font:16px Poppins,system-ui;height:auto;margin:0}
+header{background:#123650;color:white;padding:22px max(6%,calc(50% - 490px));display:flex;align-items:center;justify-content:space-between}
+header img{width:148px}header span{color:#ffe0a2;font-size:14px}
+main{max-width:1020px;margin:32px auto;padding:0 20px}
+h1{font-size:clamp(28px,4vw,43px);letter-spacing:-.04em;line-height:1.14;margin:14px 0;text-wrap:balance}
+h1:focus{outline:none}p{line-height:1.6;margin:10px 0 22px}
+button,a{font:inherit;color:inherit;border:1px solid #dae2e9;background:white;border-radius:16px;padding:18px;text-align:left;cursor:pointer;text-decoration:none;display:block;transition:.16s}
+button:hover,button[aria-pressed=true]{border-color:#b8892b;box-shadow:0 5px 16px #12365012;transform:translateY(-2px)}
+nav{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,275px),1fr));gap:14px}
+nav button{display:grid;grid-template-columns:1fr auto;gap:6px;padding:23px}
+b{font-size:19px}small{font-size:14px;color:#516978}nav small{grid-column:1/-1}
+i{font-style:normal;color:#89621a;font-size:20px}
+section{display:grid;grid-template-columns:1fr 1.65fr;border-radius:24px;overflow:hidden;background:white}
+aside{background:#123650;color:white;padding:36px;position:relative;overflow:hidden}
+aside img{position:absolute;right:-40px;bottom:-70px;width:270px;opacity:.09;pointer-events:none}
+aside small{color:#f7d79d}article{padding:34px;min-width:0}
+article button{width:100%;margin:10px 0;display:flex;align-items:center;justify-content:space-between;gap:8px}
+progress{width:100%;accent-color:#b8892b;height:10px}
+.back{background:none;border:none;font-size:14px;padding:10px 0;margin:14px 0;width:auto}
+.ring{background:conic-gradient(var(--tone) var(--arc),#ffffff30 0);padding:12px;border-radius:50%;width:190px;margin:25px auto}
+.ring div{border-radius:50%;background:#123650;display:grid;place-content:center;text-align:center;aspect-ratio:1}
+.ring b{font-size:24px;color:var(--tone)}
+a{background:#123650;color:white;text-align:center;margin:20px 0}
+details{border-top:1px solid #dbe4ed;padding:14px 0}summary{cursor:pointer;font-weight:500}
+@media(max-width:740px){section{display:block}aside,article{padding:22px}header img{width:112px}header span{font-size:12px}main{margin:18px auto;padding:0 14px}aside p{margin-bottom:0}nav button{padding:16px}article h1{font-size:26px}}
+summary{line-height:1.55;cursor:pointer}
+summary small{display:block;font-weight:600;color:#785613}
+details[open]{background:#f5f8fa;padding:16px}
+details button{padding:10px 14px;width:auto}
+:focus-visible{outline:3px solid #a77612;outline-offset:3px}
+@media(max-width:740px){aside h2{margin:5px 0;font-size:20px}aside p{font-size:15px}article button{padding:14px}summary{font-size:16px}}
+@media(prefers-reduced-motion:reduce){button:hover{transform:none}button,a{transition:none}}
+</style>
+<header><img src="../assets/logos/argos-logo-horizontal-negativo-transparente.svg" alt="Argos Compliance"><span>Diagnóstico sectorial</span></header>
+<main></main>
+<script>
+const cases=[
+['Seguros','Cambio de beneficiario','El tomador solicita cambiar al beneficiario de su póliza.','al tomador y al nuevo beneficiario'],
+['Turismo','Viaje pagado por una empresa','Una empresa paga el viaje de una persona ajena a su nómina.','al viajero y a la empresa que paga'],
+['Inmobiliario','Pago a otra empresa','El vendedor solicita que el comprador pague a otra sociedad.','al vendedor y a la empresa receptora'],
+['Cajas de ahorro','Proveedor sin soportes','Un proveedor se niega a entregar los documentos solicitados.','al proveedor y a sus representantes'],
+['Abogados','Encargo por intermediario','Un intermediario pide constituir una sociedad por cuenta de otra persona.','al mandante y al intermediario'],
+['Contadores','Diferencia entre factura y pago','El comprobante de pago identifica a una empresa distinta de la que facturó.','al emisor de la factura y al receptor del pago'],
+['Casinos','Canje poco habitual','Un jugador solicita canjear fichas tras una actividad de juego mínima.','al jugador identificado en el canje'],
+['Loterías','Premio en cuenta ajena','El ganador pide cobrar el premio en la cuenta de otra persona.','al ganador y al titular de la cuenta'],
+['Otros sectores','Cambio de cuenta','Una contraparte cambia la cuenta de destino justo antes del pago.','a la contraparte y al destinatario del pago']
+];
+const questions=[
+ [
+  [
+   "¿Cómo comprueba que la persona que pide el cambio está autorizada?",
+   "Solicitud del tomador y facultades verificadas",
+   "Solo la solicitud",
+   "No se verifica la autorización"
+  ],
+  [
+   "¿Cómo identifica al nuevo beneficiario?",
+   "Documento y datos contrastados",
+   "Solo el nombre declarado",
+   "No se comprueba su identidad"
+  ],
+  [
+   "¿Cómo documenta la relación entre el beneficiario y el tomador?",
+   "Relación y motivo documentados",
+   "Hay una explicación verbal",
+   "El vínculo sigue sin aclararse"
+  ],
+  [
+   "¿Qué revisión hace antes del cambio?",
+   "Consulta al beneficiario y evalúa los hallazgos",
+   "Solo consulta al tomador",
+   "No realiza consultas"
+  ],
+  [
+   "¿Qué evidencia conserva del cambio de beneficiario?",
+   "Solicitud, evaluación y decisión",
+   "Solo el cambio de póliza",
+   "No queda registro"
+  ]
+ ],
+ [
+  [
+   "¿Cómo identifica a quien paga el viaje?",
+   "Empresa y firmante verificados",
+   "Solo datos de facturación",
+   "Solo el comprobante bancario"
+  ],
+  [
+   "¿Qué acredita el vínculo con el viajero?",
+   "Encargo o invitación documentada",
+   "Explicación verbal",
+   "No se conoce la relación"
+  ],
+  [
+   "¿Cómo confirma el pago de la empresa?",
+   "Verifica la autorización por un canal conocido",
+   "Acepta un correo sin contrastarlo",
+   "No comprueba la autorización"
+  ],
+  [
+   "¿A quién incluye en la consulta?",
+   "Al viajero y a la empresa pagadora",
+   "Solo a una de las partes",
+   "A ninguna"
+  ],
+  [
+   "¿Qué conserva sobre la reserva?",
+   "Soportes, evaluación y decisión",
+   "Solo itinerario y factura",
+   "No conserva soportes"
+  ]
+ ],
+ [
+  [
+   "¿Cómo verifica quién vende el inmueble?",
+   "Titularidad y representación documentadas",
+   "Solo la identidad del firmante",
+   "Se guía por el intermediario"
+  ],
+  [
+   "¿Cómo identifica a la empresa que recibirá el pago del inmueble?",
+   "Empresa y representantes identificados",
+   "Solo el titular de la cuenta",
+   "No se ha confirmado"
+  ],
+  [
+   "¿Qué respalda el pago a otra empresa?",
+   "Autorización verificada del vendedor",
+   "Instrucción verbal",
+   "No consta autorización"
+  ],
+  [
+   "¿A quién incluye en la revisión?",
+   "Vendedor, comprador y receptor del pago",
+   "Solo comprador y vendedor",
+   "A ninguna de las partes"
+  ],
+  [
+   "¿Qué puede reconstruir después del cierre?",
+   "Ruta del pago, revisión y decisión",
+   "Solo el contrato",
+   "No conserva evidencia"
+  ]
+ ],
+ [
+  [
+   "¿Qué información ha verificado sobre el proveedor?",
+   "Sociedad, accionistas y representantes",
+   "Solo razón social y RIF",
+   "Solo el contacto comercial"
+  ],
+  [
+   "¿Cómo registra los soportes que faltan?",
+   "Detalle, responsable y plazo",
+   "Una solicitud sin seguimiento",
+   "No lleva registro"
+  ],
+  [
+   "¿Qué fuentes revisa ante la negativa?",
+   "Contrasta empresa y representantes",
+   "Solo consulta a la empresa",
+   "No realiza consultas"
+  ],
+  [
+   "¿Quién decide si se continúa la contratación?",
+   "Instancia definida con decisión motivada",
+   "Autorización informal",
+   "No se ha definido"
+  ],
+  [
+   "¿Qué queda disponible para la directiva?",
+   "Informe, faltantes y decisión",
+   "Solo la cotización",
+   "No hay expediente"
+  ]
+ ],
+ [
+  [
+   "¿Quién encarga realmente la constitución?",
+   "Mandante identificado y verificado",
+   "Solo el nombre declarado",
+   "Solo se conoce al intermediario"
+  ],
+  [
+   "¿Cómo comprueba el alcance del mandato?",
+   "Revisa facultades y vigencia",
+   "Recibe una copia sin revisar",
+   "Acepta instrucciones verbales"
+  ],
+  [
+   "¿Quién controlará la sociedad?",
+   "Titulares finales identificados",
+   "Solo socios directos",
+   "Se desconoce el control"
+  ],
+  [
+   "¿Qué información contrasta antes de aceptar el encargo?",
+   "Partes y propósito del encargo",
+   "Solo al intermediario",
+   "No realiza revisión"
+  ],
+  [
+   "¿Cómo sustenta la aceptación del encargo?",
+   "Evaluación y decisión registradas",
+   "Solo carta de encargo",
+   "No registra la decisión"
+  ]
+ ],
+ [
+  [
+   "¿Cómo detecta la diferencia de destinatario?",
+   "Cruza factura, contrato y pago",
+   "Compara factura y comprobante",
+   "No concilia destinatarios"
+  ],
+  [
+   "¿Cómo comprueba quién recibió el pago de la factura?",
+   "Receptor identificado y verificado",
+   "Solo consta un nombre",
+   "Se desconoce el receptor"
+  ],
+  [
+   "¿Qué justifica el pago a un tercero?",
+   "Soporte contrastado con el emisor",
+   "Explicación verbal",
+   "No hay explicación"
+  ],
+  [
+   "¿A quién consulta antes de conciliar?",
+   "Al emisor y al receptor",
+   "Solo al emisor",
+   "A ninguno"
+  ],
+  [
+   "¿Qué conserva con el asiento?",
+   "Soportes, revisión y conclusión",
+   "Solo la factura",
+   "No vincula soportes"
+  ]
+ ],
+ [
+  [
+   "¿Cómo vincula las fichas con el jugador?",
+   "Identidad y compra verificadas",
+   "Solo el nombre del jugador",
+   "Sin identificación"
+  ],
+  [
+   "¿Cómo compara el monto del canje con la actividad de juego?",
+   "Compra, actividad de juego y canje",
+   "Solo compra y canje",
+   "No compara movimientos"
+  ],
+  [
+   "¿Cómo revisa canjes relacionados?",
+   "Consulta el historial del jugador",
+   "Solo revisa el turno actual",
+   "No revisa antecedentes"
+  ],
+  [
+   "¿Qué hace ante una diferencia sin explicar?",
+   "Revisión documentada según su matriz",
+   "Consulta informal al supervisor",
+   "Sin revisión adicional"
+  ],
+  [
+   "¿Qué respalda la decisión de caja?",
+   "Registro del canje, hallazgos y decisión",
+   "Solo el recibo",
+   "No queda soporte"
+  ]
+ ],
+ [
+  [
+   "¿Cómo verifica quién ganó el premio?",
+   "Identidad y comprobante validados",
+   "Solo revisa el boleto",
+   "No verifica la identidad"
+  ],
+  [
+   "¿Cómo verifica a quién pertenece la cuenta para el pago del premio?",
+   "Titular confirmado con soporte",
+   "Solo un nombre declarado",
+   "Se desconoce"
+  ],
+  [
+   "¿Qué explica el cobro por un tercero?",
+   "Vínculo y autorización documentados",
+   "Explicación verbal",
+   "No hay justificación"
+  ],
+  [
+   "¿A quién consulta antes del pago?",
+   "Ganador y titular de la cuenta",
+   "Solo al ganador",
+   "A ninguno"
+  ],
+  [
+   "¿Qué conserva sobre el pago del premio?",
+   "Soportes, evaluación y decisión",
+   "Solo constancia de pago",
+   "No conserva evidencia"
+  ]
+ ],
+ [
+  [
+   "¿Cómo identifica a quien pidió cambiar la cuenta de destino?",
+   "Identidad y facultades confirmadas",
+   "Solo reconoce el correo",
+   "No se confirma"
+  ],
+  [
+   "¿Cómo valida la nueva instrucción?",
+   "Usa un canal previamente verificado",
+   "Responde al mismo mensaje",
+   "No realiza validación"
+  ],
+  [
+   "¿Qué conoce del nuevo destinatario?",
+   "Identidad y vínculo documentados",
+   "Solo el nombre",
+   "No lo identifica"
+  ],
+  [
+   "¿Cómo evalúa la modificación?",
+   "Contrasta las partes y aplica su matriz",
+   "Solo revisa la cuenta",
+   "No realiza evaluación"
+  ],
+  [
+   "¿Qué conserva antes de pagar?",
+   "Autorización, evaluación y decisión",
+   "Solo la instrucción",
+   "No conserva soporte"
+  ]
+ ]
+];
+const main=document.querySelector('main');
+let sector,step,answers,editing=false;
+function render(html){
+ main.innerHTML=html;
+ const title=main.querySelector('h1');
+ title.tabIndex=-1;
+ title.focus();
+ window.scrollTo(0,0);
+}
+function home(){
+ render('<h1>¿Cómo respondería su equipo?</h1><p>Elija un caso de su sector y responda cinco preguntas para descubrir qué conviene reforzar.</p><nav>'+cases.map(([name,label],i)=>'<button onclick="start('+i+')"><b>'+name+'</b><i>↗</i><small>'+label+'</small></button>').join('')+'</nav>');
+}
+function start(i){
+ editing=false;
+ sector=i;
+ answers=[];
+ step=0;
+ ask();
+}
+function ask(){
+ const [name,label,story]=cases[sector];
+ const [question,...choices]=questions[sector][step];
+ render('<section><aside><small>'+name+'</small><h2>'+label+'</h2><p>'+story+'</p><img alt="" src="../assets/logos/argos-escudo-favicon.svg"></aside><article><small>Pregunta '+(step+1)+' de 5</small><progress max="5" value="'+(step+1)+'"></progress><h1>'+question+'</h1>'+
+ choices.map((choice,i)=>'<button aria-pressed="'+(answers[step]===i)+'" onclick="answer('+i+')">'+choice+'<i>→</i></button>').join('')+
+ '<button class="back" onclick="previous()">← Volver</button></article></section>');
+}
+function editAnswer(i){editing=true;step=i;ask()}
+function previous(){if(editing){result();return}if(step){step--;ask()}else home()}
+function answer(i){answers[step++]=i;if(editing||step===5)result();else ask()}
+function result(){
+ editing=false;step=5;
+ const [name,label,story,parties]=cases[sector];
+ const score=answers.reduce((a,b)=>a+b,0);
+ const level=score>=6?2:score>=3?1:0;
+ const reviews=questions[sector].map((q,i)=>({q,index:i,value:answers[i]})).sort((a,b)=>b.value-a.value);
+ const gaps=reviews.filter(g=>g.value);
+ const missing=gaps.filter(g=>g.value===2).length;
+ const message='Hola, quisiera una demostración de Argos para mi sector ('+name+'). Me interesa el caso «'+label+'».';
+ render('<section><aside><small>'+name+'</small><h2>Riesgo orientativo del proceso</h2><div class="ring" style="--tone:'+['#79dfba','#ffce75','#ff9189'][level]+';--arc:'+score*36+'deg"><div><b>'+['Bajo','Moderado','Alto'][level]+'</b>'+score+' de 10</div></div>'+label+'</aside><article><h1>'+(gaps.length?'Qué reforzar primero':'Cómo mantener el control')+'</h1>'+
+ '<p>Según sus respuestas</p><p>Completos · '+(5-gaps.length)+'<br>Parciales · '+(gaps.length-missing)+'<br>Faltantes · '+missing+'</p>'+
+ reviews.map(({q,index,value},i)=>'<details '+(i===0?'open':'')+'><summary><small>'+['Completo','Parcial','Faltante'][value]+' · Pregunta '+(index+1)+'</small>'+q[0]+'</summary><p>Usted indicó «'+q[value+1]+'».</p>'+(value?'<b>Qué conviene comprobar</b><p>'+q[1]+'</p>':'')+'<button onclick="editAnswer('+index+')">Cambiar esta respuesta</button></details>').join('')+
+ '<h2>Su caso en Argos</h2><p>Solicite una demostración para revisar cómo consultar '+parties+' y documentar los hallazgos.</p><a target="_blank" rel="noopener" href="https://wa.me/584241250468?text='+encodeURIComponent(message)+'">Solicitar una demo por WhatsApp</a><small>WhatsApp abrirá un borrador con el sector y el caso. Sus respuestas y su puntuación quedan fuera del mensaje.</small><details><summary>Cómo se calcula el resultado</summary><p>Cada control suma 0 puntos si está completo, 1 si es parcial y 2 si falta. De 0 a 2 el riesgo estimado es bajo, de 3 a 5 moderado y de 6 a 10 alto. Es una orientación sobre el proceso declarado, sin valor de certificación.</p></details><button onclick="home()">Elegir otro sector</button></article></section>');
+}
+home();
+</script></html>
