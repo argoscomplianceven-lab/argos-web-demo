@@ -26,3 +26,5 @@ dialog .roles{padding-top:8px;margin:0 0 14px}
 dialog .roles button{padding:7px;font-size:13px;margin:0}
 .back,#link{background:transparent;color:#123650;text-decoration:underline;padding-left:0}
 @media(max-width:440px){.roles{gap:4px}.roles button{padding:8px;font-size:13px}}
+
+dialog video:not([hidden]){display:block;width:min(64vw,27vh,258px);aspect-ratio:9/16;margin:12px auto;border-radius:14px;background:#123650}

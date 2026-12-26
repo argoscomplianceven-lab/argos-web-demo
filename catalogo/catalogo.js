@@ -49,6 +49,12 @@ function choose(value){
 }
 function openCard(i){
   current=i;
+  const player=dialog.querySelector('video');
+  if(player && i!==0){player.pause();player.hidden=true;}
+  if(i===0){
+    if(player)player.hidden=false;
+    else dialog.querySelector('h2').insertAdjacentHTML('afterend','<video class="argos-video" controls playsinline preload="metadata" poster="../assets/que-es-argos.jpg" aria-label="Conozca Argos en 44 segundos" src="../assets/que-es-argos.mp4"><track kind="subtitles" srclang="es" label="Español · Resumen visual" src="../assets/que-es-argos.vtt"><a href="../assets/que-es-argos.mp4">Abrir video</a></video>');
+  }
   const c=cases[role];
   const cards=[
     ['De la consulta al informe',c.story,{'Identificar':c.identity,'Contrastar':c.contrast,'Documentar':c.decision}],
@@ -75,6 +81,7 @@ function openCard(i){
   if(!dialog.open)dialog.showModal();
 }
 document.querySelectorAll('[data-role]').forEach(b=>b.onclick=()=>choose(b.dataset.role));
+dialog.addEventListener('close',()=>dialog.querySelector('video')?.pause());
 dialog.addEventListener('close',()=>history.replaceState(null,'','./?caso='+role));
 choose(role);
 if(current>=0)openCard(current);
